@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vectors al pla</title>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+:root {
+  --bg: #f6f7fb;
+  --paper: #ffffff;
+  --ink: #182033;
+  --muted: #6b7280;
+  --accent: #4f46e5;
+  --accent-soft: #eef0ff;
+  --line: #e5e7eb;
+  --formula: #f8f9ff;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 15% 0%, #e8ebff 0, transparent 32rem),
+    radial-gradient(circle at 90% 10%, #edf5ff 0, transparent 28rem),
+    var(--bg);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.65;
+}
+.wrapper { max-width: 980px; margin: 0 auto; padding: 34px 20px 70px; }
+button {
+      border: 0; border-radius: 12px; background: #4f46e5; color: white;
+      font: inherit; font-weight: 700; padding: 12px 18px; cursor: pointer;
+      margin: 0 0 20px; box-shadow: 0 8px 20px #4f46e526;
+    }
+ .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      padding: 44px clamp(26px, 5vw, 58px);
+      color: white;
+      background: linear-gradient(135deg, rgba(37, 32, 111, 0.75), rgba(91, 92, 226, 0.75)), 
+                  url('Imatges/FonsWeb3.jpg') center/cover no-repeat;
+      box-shadow: 0 24px 60px rgba(45, 43, 130, .20);
+      margin-bottom: 26px;
+    }
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 220px; height: 220px; border-radius: 50%;
+  border: 4px solid rgba(255,255,255,.18);
+  right: -55px; top: -70px;
+}
+.hero h1 {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(2.2rem, 6vw, 4.2rem);
+  line-height: 1.02;
+  margin: 0;
+  letter-spacing: -.04em;
+}
+.grid { display: grid; gap: 18px; }
+.card {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 28px 30px 30px;
+  box-shadow: 0 10px 28px rgba(16, 24, 40, .055);
+}
+h2 {
+  margin: 0 0 18px;
+  font-size: 1.45rem;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+h3, h4 { font-weight: normal; margin: 5px 0; }
+p { margin: 0 0 12px; }
+ul, ol { margin-top: 8px; }
+li { margin-bottom: 8px; }
+
+.formula-box {
+  
+      background-color: #e2f0fd;
+      border-left: 4px solid var(--accent-color);
+       border-left: 4px solid #3b82f6; /* Aquesta línia fa el destacat vertical */
+      padding: 10px 15px;
+      margin: 10px 0;
+      border-radius: 0 4px 4px 0;
+    }
+
+.section {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 28px 30px 30px;
+  box-shadow: 0 10px 28px rgba(16, 24, 40, .055);
+}
+.section h2 { color: var(--ink); }
+.callout {
+  background: #ffffff;
+  border-left: 5px solid #0066cc;
+  padding: 20px 24px;
+}
+.callout h2 { color: #0047AB; }
+@media (max-width: 600px) {
+  .wrapper { padding: 18px 12px 40px; }
+  .section, .card { padding: 24px 18px; }
+}
+@media print {
+  body { background: white; }
+  .wrapper { max-width: none; padding: 0; }
+  .hero, .section, .card { box-shadow: none; break-inside: avoid; }
+}
+    .btn-tornar { display:inline-block; margin:0 12px 20px 0; padding:12px 18px; border-radius:12px;
+      background:#eef0ff; color:#4f46e5; font-weight:700; text-decoration:none; }
+    .btn-tornar:hover { background:#e0e3ff; }
+    img { max-width: 100%; height: auto; }
+    @media print { .btn-tornar, .btn-imprimir { display:none; } }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+<header class="hero">
+<h1>Vectors al pla</h1>
+</header>
+<!-- BOTÓ D'IMPRESSIÓ (Només es veurà a la pantalla) -->
+  <a href="index.html" class="btn-tornar">&larr; Tornar a l'índex</a>
+
+    <button class="btn-imprimir" onclick="window.print()">
+        🖨️ Descarrega el temari en PDF
+    </button>
+<div class="card">
+<h2>1. <a >  Vector posició d'un punt </a> </h2>
+<p>Un <strong>vector de posició</strong> \(\vec{r}\) o \(\overrightarrow{OP}\) situa un punt \(P(x, y)\) a l'espai respecte a l'origen de coordenades \(O(0,0)\). Les seves components cartesianes coincideixen exactament amb les coordenades del punt:</p>
+
+<div class="formula-box">
+      $$\vec{OP} = (x, y)$$
+    </div>
+    <strong>Forma polar:</strong> Es defineix pel seu <strong>mòdul</strong> \(r\) (longitud) i el seu <strong>argument</strong> \(\theta\) (angle respecte a l'eix positiu X): \((r_\theta)\).
+       
+<div class="formula-box">      <ul>    
+<li>Mòdul: \(r = |\vec{v}| = \sqrt{x^2 + y^2}\)</li>
+<li>Argument: \(\theta = \arctan\left(\frac{y}{x}\right)\) (cal identificar el quadrant per veure si cal sumar 180º al resultat de la calculadora) </li> 
+
+</div> 
+</ul>
+</li>
+<a href="https://www.geogebra.org/graphing/ctbqyzhx">📌 Visualitza amb GeoGebra </a>
+</div>
+<div class="card">
+<h2>2.  Vector entre dos punts A i B (Vector lliure) </h2>
+<p>Si tenim un punt origen \(A(x_1, y_1)\) i un punt extrem \(B(x_2, y_2)\), el vector que els uneix es calcula com a <strong>extrem menys origen</strong>:</p>
+<div class="formula-box">
+      $$\vec{AB} = B - A = (x_2 - x_1, \, y_2 - y_1)$$
+    </div>
+<p>Un <strong>vector lliure</strong> representa un desplaçament determinat sense estar marcat per un punt fix d'origen.</p>
+<ul>
+<li><strong>Forma cartesiana:</strong> Es defineix per les seves components de desplaçament horitzontal i vertical: \(\vec{v} = (v_x, v_y)\).</li>
+<li><strong>Forma polar:</strong> Es defineix pel seu <strong>mòdul</strong> \(r\) (longitud) i el seu <strong>argument</strong> \(\theta\) (angle respecte a l'eix positiu X): \((r_\theta)\).
+ </ul>      
+<div class="formula-box">   <ul> 
+  <h3><strong>Pas de forma cartesiana a forma polar:</strong></h3>        
+<li>Mòdul: \(r = |\vec{v}| = \sqrt{v_x^2 + v_y^2}\)</li>
+<li>Argument: \(\theta = \arctan\left(\frac{v_y}{v_x}\right)\) (depenent del quadrant  +  180º) </li>
+</div> 
+<div class="formula-box"> <ul> 
+<h3><strong>Pas de polar a cartesiana:</strong></h3> <li>\(v_x = r \cdot \cos\theta\)  </li><li>\(v_y = r \cdot \sin\theta\)</li>
+</div> 
+</ul>
+</li>
+</ul>
+<a href="https://www.geogebra.org/m/jzgtxecc">  📌 Visualitza amb GeoGebra </a>
+</div>
+<div class="card">
+<h2>3.  Càlcul de l'extrem o l'origen</h2>
+<p>A partir de la relació \(\vec{AB} = B - A\):</p>
+<div class="formula-box"> <ul>
+<li><strong>  Extrem  \(B\): </strong>     \(B = A + \vec{AB}\)</li>
+<li><strong>  Origen  \(A\): </strong>     \(A = B - \vec{AB}\)</li></div>
+</ul>
+<a href="https://www.geogebra.org/m/hgfps7wb">📌  Visualitza amb GeoGebra</a>
+</div>
+<div class="card">
+<h2>4.  Identitat de dos vectors  </h2>
+<p>Dos vectors són <strong>iguals</strong> (o equivalents) si tenen el mateix mòdul, direcció i sentit. En coordenades, impliquen el mateix desplaçament:</p>
+<div class="formula-box">
+      $$\vec{u} = \vec{v} \iff (u_x, u_y) = (v_x, v_y)$$
+    </div>
+    <a href="https://www.geogebra.org/graphing/pk4fjwgc">📌 Visualitza amb GeoGebra</a>
+</div>
+<div class="card">
+<h2>5. Operacions amb vectors</h2>
+
+<li><strong> Suma de vectors:</strong> Es sumen les seves components directament:
+  <div class="formula-box"> <ul>
+        $$\vec{u} + \vec{v} = (u_x + v_x, \, u_y + v_y)$$
+        </div>
+      </li>
+       <a href="https://www.geogebra.org/graphing/wpuvekxh">📌 Visualitza amb GeoGebra</a>
+<li><strong>  Producte per un escalar  \(k \in \mathbb{R}\):</strong> Es multiplica cada component pel nombre \(k\):
+  <div class="formula-box"> 
+        $$k \cdot \vec{u} = (k \cdot u_x, \, k \cdot u_y)$$
+        </div>
+      </li>
+      <a href="https://www.geogebra.org/m/f2fmceru">📌 Visualitza amb GeoGebra</a>
+</ul>
+</div>
+<div class="card">
+<h2>6. Vector unitari d'un vector </a> </h2>
+<p>Un vector unitari \(\hat{u}\) té mòdul 1 i conserva la mateixa direcció que \(\vec{u}\). <br> Pot tenir el mateix sentit (dividint el vector pel seu mòdul) o contrari (dividint el vector pel seu mòdul i canviant-lo de signe) </p>
+<div class="formula-box">
+      $$\hat{u_1} = \frac{\vec{u}}{|\vec{u}|} = \left( \frac{u_x}{|\vec{u}|}, \frac{u_y}{|\vec{u}|} \right) \;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;
+          \hat{u_2} = \frac{\vec{u}}{-|\vec{u}|} = \left( \frac{-u_x}{|\vec{u}|}, \frac{-u_y}{|\vec{u}|} \right)$$
+    </div>
+    <a href="https://www.geogebra.org/m/nmefcaqt">📌 Visualitza amb GeoGebra</a>
+</div>
+<div class="card">
+<h2>7.  Dependència i independència lineal.  </h2>
+<ul>
+<li><strong>Dependència lineal:</strong> Dos vectors són linealment dependents si són proporcionals (\(\vec{u} = k \cdot \vec{v}\)), és a dir, tenen la mateixa direcció.</li>
+<li><strong>Independència lineal:</strong> Dos vectors són linealment independents si no són proporcionals; cap no es pot expressar en funció de l'altre.</li>
+<li><strong> Una combinació lineal de dos vectors (\(\vec{u}, \vec{v}\)) </strong> és qualsevol resultat de sumar aquests vectors multiplicats per qualsevol escalar (nombre real) <br> 
+  </ul><div class="formula-box"><ul> 
+  $$\vec{w} = a\vec{u} + b\vec{v} $$
+ 
+       </div> 
+        <a href="https://www.geogebra.org/graphing/pwuqa4p8"> 📌 Visualitza amb GeoGebra</a><br>
+  Tres vectors en el pla són sempre linealment dependents, és a dir, sempre podrem expressar un d'ells com a combinació lineal dels altres dos.
+</ul>
+</div><div class="card">
+<h2>8.  Bases del pla.  Base canònica.</h2>
+<ul>
+<li><strong>  Base:</strong> Dos vectors linealment independents en el pla \(\mathcal{B} = \{\vec{u}, \vec{v}\}\) formen una base. Qualsevol vector \(\vec{w}\) es pot escriure de forma única com a combinació lineal seva. <br> Els coeficients de la combinació lineal són les components en aquesta base.
+      </li>
+      </ul><div class="formula-box"><ul>
+  $$\vec{w} = a\vec{u} + b\vec{v} \implies \vec{w} = (a, b)_{\mathcal{B}}$$
+
+       </div> 
+       <a href="https://www.geogebra.org/graphing/fsn5czar"> 📌 Visualitza amb GeoGebra</a><ul>
+      <li><strong>  Base canònica:</a> </strong> Els vectors   \(\{\vec{e_1}=(1,0), \vec{e_2}=(0,1)\}\) formen una base canònica. Qualsevol vector \(\vec{w}\) es pot escriure de forma única com a combinació lineal:
+   </ul><div class="formula-box"><ul>
+  $$\vec{w} = x\vec{e_1} + y\vec{e_2} \implies \vec{v} = (x, y) $$
+
+       </div> 
+       
+       <a href="https://www.geogebra.org/graphing/bqt4sbvz"> 📌 Visualitza amb GeoGebra</a><br>
+        Les components en base canònica són les components cartesianes.
+        
+      </li>
+</ul>
+</div>
+<div class="card">
+<h2>  9. <a >  Producte escalar de dos vectors     </a> \(\vec{u} \cdot \vec{v}\) </h2>
+<p>El resultat del producte escalar és un <strong>nombre real</strong> (un escalar).</p>
+<ul>
+<li><strong>Forma polar (mètode geomètric):</strong>  &alpha; angle entre \( \vec{u}\)  i \(\ \vec{v}\)
+</ul> <div class="formula-box"><ul> <span class="formula"> $$ \vec{u} \cdot \vec{v} = |\vec{u}| \cdot |\vec{v}| \cdot \cos\alpha $$</span></div>
+</li>
+<ul> <li><strong>Forma cartesiana (mètode algebraic):</strong> </ul>   <div class="formula-box">  <span class="formula"> $$ \vec{u} \cdot \vec{v} = u_x \cdot v_x + u_y \cdot v_y $$</span> </div> </li>
+</ul>
+<a href="https://www.geogebra.org/m/bmdm4dre"> 📌 Visualitza amb GeoGebra</a>
+</div>
+<div class="card">
+<h2>10. Aplicacions</h2>
+<ol class="indent-list no-bullets">
+<h3> <strong>10.1 Vectors paral·lels i perpendiculars a \(\vec{v} = (v_x, v_y)\) </strong></h3>
+
+<strong>Paral·lels:</strong> Si les seves components són proporcionals. <br/> Un vector paral·lel es construeix multiplicant o dividint les dues components pel mateix nombre. 
+  </ul> <div class="formula-box"><ul> $$ k \cdot (v_x, v_y) = (kv_x, kv_y) $$ </div> </li>
+<strong>Perpendiculars (Ortogonals):</strong> Si el seu producte escalar és 0. <br/> Un vector perpendicular es construeix intercanviant les components i canviant una de signe.
+      <div class="formula-box">  $$\vec{v}^\perp = (-v_y, v_x) \quad \text{o} \quad (v_y, -v_x)$$ </div>
+      </li>
+</ul>
+
+<h3> <strong>10.2 Angle entre dos vectors</strong></h3>
+<p>Igualant la forma polar i cartesiana del producte escalar, aïllant el cosinus i calculant l'arcocosinus.</p>
+<div class="formula-box">
+      $$\cos\alpha = \frac{\vec{u} \cdot \vec{v}}{|\vec{u}| \cdot |\vec{v}|} = \frac{u_x v_x + u_y v_y}{\sqrt{u_x^2 + u_y^2} \cdot \sqrt{v_x^2 + v_y^2}}$$
+    </div>
+
+<h3> <strong>10.3  Àrea d'un triangle</strong></h3>
+<p>Donat un triangle format pels punts \(A, B\) i \(C\), l'àrea és la meitat de l'àrea del paral·lelogram generat pels vectors \(\vec{AB} = \vec{u}\)  i \(\vec{AC} = \vec{v}\), &alpha; angle entre \( \vec{u}\)  i \(\ \vec{v}\) </p>
+<div class="formula-box">
+      $$\text{Àrea} = \frac{1}{2} |\vec{u}| \cdot |\vec{v}|\cdot \sin\alpha$$
+    </div>
+<h3><strong>10.4 Punt mig M entre dos punts \(A = (x_1, y_1)\) i \(B = (x_2, y_2)\)</strong></h3>
+
+<p>És la mitjana aritmètica de les coordenades dels punts extrems.</p>
+<div class="formula-box">
+      $$M = A+ \frac{1}{2} \vec{AB}  = \left(x_1 + \frac{x_2 - x_1}{2}, \, y_1 + \frac{y_2 - y_1}{2} \right) = \left( \frac{x_1 + x_2}{2}, \, \frac{y_1 + y_2}{2} \right)= \frac{A + B}{2}$$
+    </div>
+
+<h3> <strong>10.5  Divisió d'un segment AB en n parts iguals</strong></h3>
+<p>Per dividir un segment en \(n\) parts iguals cal trobar \(n-1\) punts intermedis. <p>El vector \(\vec{p}\) és l'enèsima part del vector  \(\vec{AB}\) i els punts es calculen sumant aquest vector de forma acumulativa.</p>
+<div class="formula-box">
+      $$\vec{p} = \frac{1}{n} \vec{AB}$$
+      $$\begin{aligned}
+    \mathbf{P_1}= A + \vec{p}, \;\;\;\;\;\;
+    \mathbf{P_2}= A + 2\vec{p}, \;\;\;\;\;\;
+    \mathbf{P_3}= A + 3\vec{p}, \;\;\;\;\;\;
+                     \;\;\;  \dots,  \;\;\;
+    \mathbf{P_k}= A + k\vec{p}, \quad \text{per a } k = 1, 2, \dots, n-1
+  \end{aligned}$$
+    </div>
+
+
+<h3> <strong>10.6  Relació entre els vèrtices d'un paral·lelogram ABCD</strong></h3>
+<p>En un paral·lelogram de vèrtices consecutius \(A, B, C, D\):</p>
+<div class="formula-box">   <ul>
+<li>Els costats oposats són vectors iguals: \(\vec{AB} = \vec{DC} \quad \text{o} \quad \vec{AD} = \vec{BC}\)</li>
+<li>Les diagonals es tallen en el seu punt mig: \(M_{AC} = M_{BD} \implies \frac{A+C}{2} = \frac{B+D}{2}\)</li>
+</div></ul>
+
+<h3> <strong>10.7  Aplicacions a la física</strong></h3>
+<p><strong>Suma de forces/velocitats:</strong> La força o velocitat resultant és la suma vectorial per components de totes les forces individuals aplicades:</p>
+<div class="formula-box">
+      $$\vec{F}_{\text{total}} = \sum \vec{F}_i = \left( \sum F_{ix}, \sum F_{iy} \right)$$
+    </div>
+
+</div>
+</ol>
+  </div>
+</div>
+</body>
+</html>
