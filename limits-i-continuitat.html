@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Límits i continuïtat de funcions</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});document.body.dataset.ready='1';"></script>
+  <style>
+    :root { --bg:#f6f7fb; --paper:#fff; --ink:#182033; --muted:#6b7280; --accent:#4f46e5; --accent-soft:#eef0ff; --line:#e5e7eb; --formula:#e2f0fd; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin:0; color:var(--ink); line-height:1.65;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 15% 0%, #e8ebff 0, transparent 32rem),
+                  radial-gradient(circle at 90% 10%, #edf5ff 0, transparent 28rem), var(--bg); }
+    .wrapper { max-width: 980px; margin: 0 auto; padding: 34px 20px 70px; }
+    .hero { position: relative; overflow: hidden; border-radius: 28px;
+      padding: 44px clamp(26px, 5vw, 58px); color: white;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1400 320%22 preserveAspectRatio=%22xMidYMid slice%22%3E%3Cdefs%3E%3Cpattern id=%22g%22 width=%2232%22 height=%2232%22 patternUnits=%22userSpaceOnUse%22%3E%3Cpath d=%22M32 0H0V32%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.07%22/%3E%3C/pattern%3E%3CradialGradient id=%22r1%22 cx=%2285%25%22 cy=%2215%25%22 r=%2245%25%22%3E%3Cstop offset=%220%22 stop-color=%22%238b8cff%22 stop-opacity=%22.55%22/%3E%3Cstop offset=%221%22 stop-color=%22%238b8cff%22 stop-opacity=%220%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22r2%22 cx=%228%25%22 cy=%22100%25%22 r=%2250%25%22%3E%3Cstop offset=%220%22 stop-color=%22%2322d3ee%22 stop-opacity=%22.28%22/%3E%3Cstop offset=%221%22 stop-color=%22%2322d3ee%22 stop-opacity=%220%22/%3E%3C/radialGradient%3E%3Cmarker id=%22ar%22 viewBox=%220 0 10 10%22 refX=%229%22 refY=%225%22 markerWidth=%227%22 markerHeight=%227%22 orient=%22auto%22%3E%3Cpath d=%22M0 0L10 5L0 10z%22 fill=%22%23fff%22 fill-opacity=%22.55%22/%3E%3C/marker%3E%3C/defs%3E%3Crect width=%221400%22 height=%22320%22 fill=%22url(%23g)%22/%3E%3Crect width=%221400%22 height=%22320%22 fill=%22url(%23r1)%22/%3E%3Crect width=%221400%22 height=%22320%22 fill=%22url(%23r2)%22/%3E%3Cg fill=%22none%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M0 236H1400M880 0V320%22 stroke=%22%23fff%22 stroke-opacity=%22.22%22 stroke-width=%221.5%22/%3E%3Cpath d=%22M0 236 C60 176 120 176 180 236 S300 296 360 236 S480 176 540 236 S660 296 720 236 S840 176 900 236 S1020 296 1080 236 S1200 176 1260 236 S1380 296 1440 236%22 stroke=%22%23a5f3fc%22 stroke-opacity=%22.45%22 stroke-width=%222.2%22/%3E%3Cpath d=%22M770 0 Q880 472 990 0%22 stroke=%22%23c4b5fd%22 stroke-opacity=%22.6%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M740 330 C800 150 960 320 1030 120 S1050 40 1060 0%22 stroke=%22%23f9a8d4%22 stroke-opacity=%22.45%22 stroke-width=%222.2%22/%3E%3Cpath d=%22M600 320 L1000 120%22 stroke=%22%23fde68a%22 stroke-opacity=%22.45%22 stroke-width=%222%22 stroke-dasharray=%227 7%22/%3E%3Cg stroke=%22%23fff%22 stroke-opacity=%22.3%22 stroke-width=%221.3%22%3E%3Cpath d=%22M1060 200H1215M1100 40V215%22/%3E%3C/g%3E%3Cpath d=%22M1060 192 C1100 188 1130 170 1150 130 S1175 60 1182 40%22 stroke=%22%23fde68a%22 stroke-opacity=%22.6%22 stroke-width=%222.2%22/%3E%3Cpath d=%22M1068 40 C1072 110 1080 140 1102 160 S1160 188 1215 190%22 stroke=%22%23a5f3fc%22 stroke-opacity=%22.6%22 stroke-width=%222.2%22/%3E%3Cpath d=%22M1065 215 L1200 55%22 stroke=%22%23fff%22 stroke-opacity=%22.28%22 stroke-width=%221.2%22 stroke-dasharray=%224 5%22/%3E%3Cg stroke=%22%23fff%22 stroke-opacity=%22.28%22 stroke-width=%221.2%22 stroke-dasharray=%224 5%22%3E%3Cpath d=%22M1240 150H1400M1315 20V300%22/%3E%3C/g%3E%3Cpath d=%22M1325 22 C1328 110 1345 138 1400 142%22 stroke=%22%23c4b5fd%22 stroke-opacity=%22.65%22 stroke-width=%222.2%22/%3E%3Cpath d=%22M1305 290 C1302 200 1285 164 1235 158%22 stroke=%22%23c4b5fd%22 stroke-opacity=%22.65%22 stroke-width=%222.2%22/%3E%3Cg stroke=%22%23fff%22 stroke-opacity=%22.3%22 stroke-width=%221.4%22%3E%3Ccircle cx=%22560%22 cy=%2290%22 r=%2262%22/%3E%3Cpath d=%22M490 90H630M560 20V160%22/%3E%3Cpath d=%22M560 90L607 50%22 stroke-opacity=%22.5%22/%3E%3Cpath d=%22M607 50V90%22 stroke=%22%23a5f3fc%22 stroke-opacity=%22.6%22 stroke-dasharray=%223 4%22/%3E%3Cpath d=%22M560 90H607%22 stroke=%22%23f9a8d4%22 stroke-opacity=%22.6%22/%3E%3Cpath d=%22M578 90 A18 18 0 0 0 574 78%22 stroke-opacity=%22.5%22/%3E%3C/g%3E%3Cg stroke=%22%23fff%22 stroke-opacity=%22.5%22 stroke-width=%221.8%22 marker-end=%22url(%23ar)%22%3E%3Cpath d=%22M70 300L150 250%22/%3E%3Cpath d=%22M150 250L250 270%22/%3E%3Cpath d=%22M70 300L250 270%22 stroke=%22%23fde68a%22 stroke-opacity=%22.5%22/%3E%3C/g%3E%3Cg stroke=%22%23fff%22 stroke-opacity=%22.22%22 stroke-width=%221.3%22%3E%3Cpath d=%22M330 300H480M360 310V180%22/%3E%3C/g%3E%3Cpath d=%22M340 305 L360 290 L380 300 L405 260 L430 272 L455 215 L475 230%22 stroke=%22%23c4b5fd%22 stroke-opacity=%22.5%22 stroke-width=%222%22/%3E%3C/g%3E%3Cg fill=%22%23fff%22%3E%3Ccircle cx=%22880%22 cy=%22236%22 r=%224.5%22 fill-opacity=%22.8%22/%3E%3Ccircle cx=%22800%22 cy=%22220%22 r=%224%22 fill-opacity=%22.6%22/%3E%3Ccircle cx=%22607%22 cy=%2250%22 r=%223.5%22 fill-opacity=%22.7%22/%3E%3Ccircle cx=%221100%22 cy=%22160%22 r=%223%22 fill-opacity=%22.6%22/%3E%3Ccircle cx=%221100%22 cy=%22192%22 r=%223%22 fill-opacity=%22.6%22/%3E%3Ccircle cx=%22405%22 cy=%22260%22 r=%223%22 fill-opacity=%22.5%22/%3E%3Ccircle cx=%22455%22 cy=%22215%22 r=%223%22 fill-opacity=%22.5%22/%3E%3C/g%3E%3Cg fill=%22%23fff%22 fill-opacity=%22.2%22 font-family=%22Georgia,serif%22 font-style=%22italic%22%3E%3Ctext x=%22700%22 y=%2270%22 font-size=%2250%22%3E%E2%88%AB%3C/text%3E%3Ctext x=%221230%22 y=%22300%22 font-size=%2240%22%3E%CF%80%3C/text%3E%3Ctext x=%22960%22 y=%22300%22 font-size=%2234%22%3E%E2%88%91%3C/text%3E%3Ctext x=%221150%22 y=%2230%22 font-size=%2218%22%3Ee%CB%A3%3C/text%3E%3Ctext x=%221185%22 y=%22225%22 font-size=%2218%22%3Eln x%3C/text%3E%3Ctext x=%221335%22 y=%2260%22 font-size=%2218%22%3E1/x%3C/text%3E%3Ctext x=%22625%22 y=%2240%22 font-size=%2220%22%3Esin %CE%B1%3C/text%3E%3Ctext x=%22660%22 y=%22300%22 font-size=%2222%22%3Ef%E2%80%B2(x)%3C/text%3E%3Ctext x=%221000%22 y=%2240%22 font-size=%2228%22%3E%E2%88%9E%3C/text%3E%3Ctext x=%22230%22 y=%2240%22 font-size=%2222%22%3E%E2%88%9Ax%3C/text%3E%3Ctext x=%22400%22 y=%2240%22 font-size=%2222%22%3Elim%3C/text%3E%3Ctext x=%22170%22 y=%22236%22 font-size=%2218%22%3Eu%E2%83%97 %2B v%E2%83%97%3C/text%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat,
+        linear-gradient(135deg, #1e1b4b 0%, #312e81 45%, #4f46e5 100%);
+      box-shadow: 0 24px 60px rgba(45, 43, 130, .20); margin-bottom: 26px; }
+    .hero > * { position: relative; z-index: 1; }
+    h1 { font-size: clamp(2.2rem, 6vw, 4.2rem); line-height: 1.02; margin: 10px 0 12px; letter-spacing: -.04em;
+      text-shadow: 0 2px 12px rgba(15, 12, 60, .6); }
+    .grid { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); }
+    .card { min-width: 0; }
+    .card { background: var(--paper); border: 1px solid var(--line); border-radius: 20px;
+      padding: 28px 30px 30px; box-shadow: 0 10px 28px rgba(16, 24, 40, .055); }
+    h2 { margin: 0 0 18px; font-size: 1.45rem; letter-spacing: -.02em; }
+    h3 { font-size: 1.1rem; color: #0047AB; margin: 22px 0 6px; }
+    ul, ol { padding-left: 22px; }
+    li { margin-bottom: 10px; }
+    ol.casos { list-style: none; padding-left: 0; margin: 0; }
+    .nota { color: #002060; }
+    .formula-box { background: var(--formula); border-left: 4px solid #3b82f6; padding: 10px 18px;
+      margin: 10px 0; border-radius: 0 8px 8px 0; overflow-x: auto; }
+    .formula-box ul { margin: 6px 0 0; }
+    .callout { background: #fff; border-left: 5px solid #0066cc; padding: 14px 18px; margin: 14px 0; border-radius: 0 8px 8px 0; }
+    .callout-title { color: #0047AB; font-size: 1.12em; font-weight: 700; display: block; margin-bottom: 6px; }
+    .katex-display { margin: .5em 0; overflow-x: auto; overflow-y: hidden; }
+    button { border: 0; border-radius: 12px; background: #4f46e5; color: white; font: inherit; font-weight: 700;
+      padding: 12px 18px; cursor: pointer; margin: 0 0 20px; box-shadow: 0 8px 20px #4f46e526; }
+    button:hover { background: #3730a3; }
+    .btn-tornar { display:inline-block; margin:0 12px 20px 0; padding:12px 18px; border-radius:12px;
+      background:#eef0ff; color:#4f46e5; font-weight:700; text-decoration:none; }
+    .btn-tornar:hover { background:#e0e3ff; }
+    @media (max-width: 600px) { .wrapper { padding: 18px 12px 40px; } .card { padding: 24px 18px; } }
+    @media print { body { background: white; } .wrapper { max-width: none; padding: 0; }
+      .hero, .card { box-shadow: none; break-inside: avoid; } button, .btn-tornar { display: none; } }
+  </style>
+</head>
+<body>
+<main class="wrapper">
+  <header class="hero">
+    <h1>Límits i continuïtat de funcions</h1>
+  </header>
+
+  <a href="index.html" class="btn-tornar">&larr; Tornar a l'índex</a>
+  <button class="btn-imprimir" onclick="window.print()">🖨️ Descarrega el temari en PDF</button>
+
+  <div class="grid">
+
+    <!-- 1 -->
+    <section class="card">
+      <h2>1. Continuïtat d'una funció en un punt</h2>
+      <ul>
+        <li><strong>Gràficament:</strong> una funció és contínua si es pot dibuixar la seva gràfica sense aixecar el llapis del paper. És contínua en \(x=a\) si podem passar de l'esquerra a la dreta del punt \((a, f(a))\) sense aixecar el llapis.</li>
+        <li><strong>Analíticament:</strong> diem que \(f(x)\) és contínua en \(x=a\) si
+          <div class="formula-box">$$\exists \lim_{x\to a} f(x) = f(a)$$</div>
+          Per tant, s'han de complir tres condicions:
+          <ol type="a">
+            <li>\(\exists f(a)\), és a dir, \(a \in \text{Dom}(f)\).</li>
+            <li>\(\exists \displaystyle\lim_{x\to a} f(x)\), és a dir, \(\displaystyle\lim_{x\to a^-} f(x) = \lim_{x\to a^+} f(x)\) <span class="nota">[el límit per l'esquerra és igual al límit per la dreta]</span>.</li>
+            <li>El límit coincideix amb el valor de la funció: \(\displaystyle\lim_{x\to a} f(x) = f(a)\).</li>
+          </ol>
+          <a href="https://www.geogebra.org/graphing/ff4fz7xy" target="_blank" class="geogebra-link">📌 Visualitza la interpretació geomètrica a GeoGebra</a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 2 -->
+    <section class="card">
+      <h2>2. Tipus de discontinuïtat de \(f(x)\) en \(x=a\)</h2>
+      <ol>
+        <li><strong>Discontinuïtat evitable:</strong> existeix el límit però no coincideix amb \(f(a)\), o \(f(a)\) no existeix.
+          <div class="formula-box">$$\exists \lim_{x\to a} f(x) \neq f(a)$$</div>
+          <a href="https://www.geogebra.org/graphing/ubjqrgtd
+          " target="_blank" class="geogebra-link">📌 Visualitza la interpretació geomètrica a GeoGebra</a> <br>
+          💡 La discontinuïtat es pot evitar redefinint el valor de \(f(x)\) al punt \(a\), assignant-li el valor del límit.
+        </li>
+        <li><strong>Discontinuïtat de salt (finit):</strong> els límits laterals existeixen però són diferents.
+          <div class="formula-box">$$\nexists \lim_{x\to a} f(x) \qquad \lim_{x\to a^-} f(x) \neq \lim_{x\to a^+} f(x)$$</div>
+          <a href="https://www.geogebra.org/graphing/ya2fu4xt
+          " target="_blank" class="geogebra-link">📌 Visualitza la interpretació geomètrica a GeoGebra</a>
+        </li>
+        <li><strong>Discontinuïtat asimptòtica o de salt infinit:</strong> algun dels límits laterals és infinit.
+          <div class="formula-box">$$\lim_{x\to a} f(x) = \pm\infty$$</div>
+          <a href="https://www.geogebra.org/graphing/tp9wum45
+          " target="_blank" class="geogebra-link">📌 Visualitza la interpretació geomètrica a GeoGebra</a>
+        </li>
+        <li><strong>Discontinuïtat de segona espècie:</strong> no existeix algun dels límits laterals (per exemple, a l'extrem del domini d'una arrel).</li>
+        <a href="https://www.geogebra.org/graphing/ubjqrgtd
+          " target="_blank" class="geogebra-link">📌 Visualitza la interpretació geomètrica a GeoGebra</a>
+      </ol>
+    </section>
+
+    <!-- 3 -->
+    <section class="card">
+      <h2>3. Càlcul de límits d'una funció en un punt \(\displaystyle\lim_{x\to a} f(x)\)</h2>
+      <ol type="a">
+        <li>En funcions <strong>definides a trossos</strong>, en els punts on canvia la definició hem de calcular els <strong>límits laterals</strong> (per l'esquerra i per la dreta).
+          <div class="formula-box">
+            Si \(\displaystyle\lim_{x\to a^-} f(x) = \lim_{x\to a^+} f(x)\) &nbsp;\(\Rightarrow\)&nbsp; \(\exists \displaystyle\lim_{x\to a} f(x)\) &nbsp;(hi ha límit en aquest punt)<br>
+            Si \(\displaystyle\lim_{x\to a^-} f(x) \neq \lim_{x\to a^+} f(x)\) &nbsp;\(\Rightarrow\)&nbsp; \(\nexists \displaystyle\lim_{x\to a} f(x)\) &nbsp;(no hi ha límit en aquest punt)
+          </div>
+        </li>
+        <li>On no canvia la definició, hem de <strong>substituir</strong> \(x=a\) a la funció, és a dir, calcular \(f(a)\). Podem trobar els casos següents:
+          <div class="formula-box">
+            <ol class="casos">
+              <li><strong>b1)</strong> Si \(f(a)\in\mathbb{R}\): &nbsp; \(\displaystyle\lim_{x\to a} f(x) = f(a)\)</li>
+              <li><strong>b2)</strong> Si \(f(a)= Indeterminació\)   (  que cal determinar ! )
+                $$\frac{0}{0} \qquad\qquad \frac{\infty}{\infty} \qquad\qquad \infty-\infty \qquad\qquad 1^{\infty}$$</li>
+              <li><strong>b3)</strong> Si \(f(a)=\dfrac{k}{0}=\pm\infty\) \((k\neq 0)\): Podem calcular els límits laterals (per l'esquerra i per la dreta) per veure el signe de l'infinit.</li>
+            </ol>
+          </div>
+          
+        </li>
+      </ol>
+    </section>
+
+    <!-- 4 -->
+    <section class="card">
+      <h2>4. Estudi de la continuïtat d'una funció</h2>
+      <div class="callout">
+        <span class="callout-title">Passos per estudiar la continuïtat de \(f(x)\)</span>
+        <ol>
+          <li><strong>Calculem el domini</strong> de \(f(x)\) (busquem els valors que donen problemes).</li>
+          <li><strong>Estudiem les possibles discontinuïtats:</strong>
+        
+        <span class="callout-title">A la pràctica</span>
+        <ul>
+          <li>Si la funció està <strong>definida a trossos</strong>, en els punts on canvia la definició cal calcular per separat els límits per l'esquerra i per la dreta. Si no coincideixen, no hi ha límit en aquest punt i, per tant, la funció no és contínua.</li>
+          <li>En els <strong>punts aïllats que no són del domini</strong> hi ha una discontinuïtat (valors que anul·len el denominador). En substituir \(x=a\) podem trobar:
+            <div class="formula-box">
+              <p>\(\displaystyle\lim_{x\to a} f(x) = \frac{k}{0} = \pm\infty \;\; (k\neq 0)\) &nbsp;\(\to\)&nbsp; es calculen els límits laterals per veure el signe de l'infinit a cada banda.</p>
+              <p>\(\displaystyle\lim_{x\to a} f(x) = \frac{0}{0}\) &nbsp;\(\to\)&nbsp; es factoritza i es simplifica \((x-a)\) al numerador i al denominador, i es torna a substituir.</p>
+            </div>
+          </li>
+          💡 Per factoritzar sempre es pot fer Ruffini, però també es pot treure factor comú o utilitzar les igualtats notables.<br>
+          
+        </ul>
+            <ul>
+            </ul>
+          </li>
+          <li><strong>Classifiquem</strong> cada discontinuïtat (evitable, de salt, asimptòtica o de segona espècie) i indiquem on és contínua la funció.</li>
+        </ol>
+      💡 Si el límit en un punt que no és del domini és un nombre real, la discontinuïtat és evitable.<br>
+      Si és \(\pm\infty\), és asimptòtica. <br>
+      Només podem trobar discontinuïtats de salt a les funcions a trossos.
+    </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="card">
+      <h2>5. Límits d'una funció a l'infinit \(\displaystyle\lim_{x\to\pm\infty} f(x)\)</h2>
+      <p><strong>Gràficament</strong> és el valor al qual s'apropa \(y=f(x)\) quan ens movem cap a la dreta \((+\infty)\), amb valors positius de \(x\), o cap a l'esquerra \((-\infty)\), amb valors negatius. <br>Si la funció no està definida cap a un costat, el límit cap a aquest costat no existeix.</p>
+<a href="https://www.geogebra.org/graphing/ya2fu4xt
+         " target="_blank" class="geogebra-link">📌 Visualitza la interpretació geomètrica a GeoGebra</a>
+      <h3>1) Si \(f(x)\) és un polinomi</h3>
+      <p>Només ens interessa el terme de grau més gran, ja que per a valors molt grans (positius o negatius) té molt més pes que els altres. El límit sempre dona \(-\infty\) o \(+\infty\), i en veiem el signe substituint.</p>
+      <div class="formula-box">
+        $$\lim_{x\to\pm\infty}\left(a_n x^n + a_{n-1}x^{n-1} + \dots + a_0\right) = \lim_{x\to\pm\infty} a_n x^n = a_n(\pm\infty)^n = \pm\infty$$
+      </div>
+      💡 El signe depèn del signe del coeficient \(a_n\) i, quan \(x\to-\infty\), també de si l'exponent \(n\) és parell o senar.
+
+      <h3>2) Si \(f(x)\) és una fracció algèbrica</h3>
+      <p>Surt la indeterminació \(\dfrac{\infty}{\infty}\). Simplifiquem els termes de grau més gran del numerador i del denominador i substituïm l'infinit.</p>
+      <div class="formula-box">
+        $$\lim_{x\to\pm\infty}\frac{a_n x^n + \dots + a_0}{b_m x^m + \dots + b_0} = \lim_{x\to\pm\infty}\frac{a_n x^n}{b_m x^m}$$
+        <ul>
+          <li>Si \(n\lt m\) (guanya el denominador): el límit és \(0\).</li>
+          <li>Si \(n=m\) (mateix grau): el límit és \(\dfrac{a_n}{b_m}\), un nombre diferent de 0.</li>
+          <li>Si \(n>m\) (guanya el numerador): el límit és \(\pm\infty\); en veiem el signe substituint.</li>
+        </ul>
+      </div>
+
+      <h3>3) Potències \(\displaystyle\lim_{x\to\pm\infty} f(x)^{g(x)} = a^b\)</h3>
+      <p>Calculem el límit de la base i el de l'exponent, tenint en compte:</p>
+      <div class="formula-box">
+        $$a^{+\infty}=\begin{cases}+\infty & \text{si } a>1\\ 0 & \text{si } 0\lt a\lt 1\end{cases}
+        \qquad\qquad
+        a^{-\infty}=\frac{1}{a^{+\infty}}=\begin{cases}0 & \text{si } a>1\\ +\infty & \text{si } 0\lt a\lt 1\end{cases}$$
+      </div>
+      💡 Si la base tendeix a 1 i l'exponent a \(\infty\), tenim la indeterminació \(1^{\infty}\) (apartat 6).
+    </section>
+
+    <!-- 6 -->
+    <section class="card">
+      <h2>6. Indeterminacions</h2>
+      <div class="callout">
+        <span class="callout-title">Indeterminacions que cal determinar</span>
+        $$\frac{0}{0} \qquad\qquad \frac{\infty}{\infty} \qquad\qquad \infty-\infty \qquad\qquad 1^{\infty}$$
+      </div>
+
+      <h3>6.1. Indeterminació \(\infty-\infty\) (quan els dos termes tenen el mateix grau)</h3>
+      <ul>
+        <li><strong>Resta de fraccions:</strong> es resten les fraccions amb comú denominador i després es resol el límit de la fracció resultant (apartat 5.2).
+          <div class="formula-box">$$\lim_{x\to\pm\infty}\left(\frac{P(x)}{Q(x)}-\frac{R(x)}{S(x)}\right) = \lim_{x\to\pm\infty}\frac{P(x)\cdot S(x)-R(x)\cdot Q(x)}{Q(x)\cdot S(x)}$$</div>
+        </li>
+        <li><strong>Resta d'arrels:</strong> es multiplica i es divideix pel conjugat.
+          <div class="formula-box">$$\lim_{x\to\pm\infty}\left(\sqrt{A}-\sqrt{B}\right) = \lim_{x\to\pm\infty}\frac{\left(\sqrt{A}-\sqrt{B}\right)\left(\sqrt{A}+\sqrt{B}\right)}{\sqrt{A}+\sqrt{B}} = \lim_{x\to\pm\infty}\frac{A-B}{\sqrt{A}+\sqrt{B}}$$</div>
+        </li>
+      </ul>
+
+      <h3>6.2. Indeterminació \(1^{\infty}\) (tipus \(e\))</h3>
+      <div class="formula-box">
+        $$\lim_{n\to\infty}\left[1+\frac{1}{n}\right]^{n} = e \qquad\qquad \lim_{\alpha\to\infty}\left[1+\frac{1}{\alpha}\right]^{\alpha} = e = 2{,}71828182\ldots$$
+      </div>
+      <p>Cal aconseguir una expressió com l'anterior per poder substituir-la per \(e\). Si és diferent, s'ha d'anar modificant fins a aconseguir una expressió semblant, posar-la entre claudàtors i substituir-la per \(e\):</p>
+      <ol>
+        <li>Escrivim la base com \(1+(\text{alguna cosa})\): sumem i restem 1, o separem l'1 de la fracció.</li>
+        <li>Escrivim la part que tendeix a 0 com \(\dfrac{1}{\alpha(x)}\).</li>
+        <li>Multipliquem i dividim l'exponent per \(\alpha(x)\) i substituïm el claudàtor per \(e\):</li>
+      </ol>
+      <div class="formula-box">
+        $$\lim_{x\to\infty}\left(1+\frac{1}{\alpha(x)}\right)^{g(x)} = \lim_{x\to\infty}\left[\left(1+\frac{1}{\alpha(x)}\right)^{\alpha(x)}\right]^{\frac{g(x)}{\alpha(x)}} = e^{\,\lim\limits_{x\to\infty}\frac{g(x)}{\alpha(x)}}$$
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section class="card">
+      <h2>7. Asímptotes</h2>
+      <ul>
+        <li><strong>Asímptota vertical:</strong> la recta \(x=a\) és una asímptota vertical si
+          <div class="formula-box">$$\lim_{x\to a} f(x) = \pm\infty \qquad \text{(almenys un dels límits laterals)}$$</div>
+          💡 Es busquen entre els punts que no són del domini i en els punts on canvia la definició. Corresponen a les discontinuïtats asimptòtiques.
+        </li>
+        <li><strong>Asímptota horitzontal:</strong> la recta \(y=b\) és una asímptota horitzontal si
+          <div class="formula-box">$$\lim_{x\to +\infty} f(x) = b \qquad \text{o} \qquad \lim_{x\to -\infty} f(x) = b \qquad (b\in\mathbb{R})$$</div>
+          💡 En una fracció algèbrica hi ha asímptota horitzontal si el grau del numerador és menor o igual que el del denominador.
+        </li>
+        <li><strong>Asímptota obliqua:</strong> la recta \(y=mx+n\) \((m\neq 0)\) és una asímptota obliqua si
+          <div class="formula-box">$$m = \lim_{x\to\pm\infty}\frac{f(x)}{x} \qquad\qquad n = \lim_{x\to\pm\infty}\big(f(x)-mx\big)$$</div>
+          💡 En una fracció algèbrica hi ha asímptota obliqua quan el grau del numerador és exactament una unitat més gran que el del denominador. Si cap a un costat hi ha asímptota horitzontal, cap a aquell costat no n'hi ha d'obliqua.
+        </li>
+         <a href="https://www.geogebra.org/graphing/nz38wcfn
+         " target="_blank" class="geogebra-link">📌 Visualitza la interpretació geomètrica a GeoGebra</a>
+      </ul>
+    </section>
+
+  </div>
+</main>
+
+</body>
+</html>
