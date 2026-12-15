@@ -93,6 +93,15 @@
       .hero, .card { box-shadow: none; break-inside: avoid; }
       button { display: none; }
     }
+    .atencio {
+      margin: 18px 0;
+    }
+    .atencio h3 { color: #182033; font-weight: 700; font-size: 1.05rem; margin: 0 0 10px; text-decoration: underline; }
+    .atencio .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .atencio .bloc { background: #fff; border: 1px solid #fde68a; border-radius: 10px; padding: 12px 14px; }
+    .atencio .bloc h4 { font-weight: 700; margin: 0 0 6px; }
+    .atencio math { font-size: 1.15em; }
+    @media (max-width: 600px) { .atencio .dos { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -372,6 +381,29 @@ Donades les funcions  f(x)  i  g(x) , es defineixen les funcions: <br>
 
   <div style="text-align: center; margin: 15px 0;">
     <img src="data:image/jpeg;base64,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" alt="Esquema de la funció inversa" style="width: 130px; max-width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 8px;">
+  </div>
+
+
+  <div class="atencio">
+    <h3>💡 Atenció, dos conceptes amb la mateixa notació!</h3>
+    <div class="dos">
+      <div class="bloc">
+        <h4>Invers respecte al producte</h4>
+        <p style="margin:4px 0;">El producte d'un valor pel seu invers és la unitat:</p>
+        <p style="text-align:center; margin:8px 0;">
+          <math><msup><mrow><mo>(</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo></mrow><mrow><mo>&minus;</mo><mn>1</mn></mrow></msup><mo>&middot;</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>1</mn></math>
+          &nbsp;&nbsp;&rArr;&nbsp;&nbsp;
+          <math><msup><mrow><mo>(</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo></mrow><mrow><mo>&minus;</mo><mn>1</mn></mrow></msup><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mfrac></mstyle></math>
+        </p>
+      </div>
+      <div class="bloc">
+        <h4>Inversa respecte a la composició</h4>
+        <p style="margin:4px 0;">La composició d'una funció amb la seva inversa és la identitat:</p>
+        <p style="text-align:center; margin:8px 0;">
+          <math><msup><mi>f</mi><mrow><mo>&minus;</mo><mn>1</mn></mrow></msup><mo>&deg;</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>f</mi><mo>&deg;</mo><msup><mi>f</mi><mrow><mo>&minus;</mo><mn>1</mn></mrow></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>x</mi></math>
+        </p>
+      </div>
+    </div>
   </div>
 
   <h4>💡  Cal tenir en compte que <strong> hi ha funcions que no tenen inversa. </strong></h4>
